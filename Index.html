@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Thư Chúc Năm Mới 2027 • Gửi Ms. Lê Ngọc Anh</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts hỗ trợ đầy đủ dấu tiếng Việt chuẩn đẹp -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Dancing+Script:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --desk-center: #10382a;
+      --desk-mid: #0a231a;
+      --desk-edge: #05130e;
+      --env-ivory: #f3e9d2;
+      --env-ivory-deep: #e6d8b9;
+      --env-edge: #ccb993;
+      --paper-ivory: #f7f1e1;
+      --paper-edge: #dfd0b1;
+      --ink-hogwarts: #164a37;
+      --ink-body: #1b3d2f;
+      --ink-muted: #45695b;
+      --gold-light: #f8e8b5;
+      --gold-mid: #e6c670;
+      --gold-deep: #b88b32;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'Lora', 'EB Garamond', Georgia, serif;
+      color: var(--ink-body);
+      background-color: var(--desk-edge);
+      background-image:
+        radial-gradient(ellipse at 50% 24%, rgba(255, 226, 165, 0.08) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 35%, var(--desk-center) 0%, var(--desk-mid) 48%, var(--desk-edge) 100%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(0, 0, 0, 0.035) 0px,
+          rgba(0, 0, 0, 0.035) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      background-attachment: fixed;
+      scroll-behavior: smooth;
+    }
+
+    /* Hạt bụi phép thuật vàng trôi nhẹ */
+    #stardust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Bút lông ngỗng đỏ ngòi đồng đặt góc nền bàn nhung */
+    .desk-quill {
+      position: fixed;
+      top: max(54px, calc(env(safe-area-inset-top) + 46px));
+      left: -18px;
+      width: 70px;
+      height: auto;
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.52));
+      transform: rotate(-18deg);
+    }
+
+    @media (min-width: 520px) {
+      .desk-quill {
+        left: max(12px, calc(50% - 268px));
+        width: 86px;
+      }
+    }
+
+    /* Thanh điều khiển âm thanh: chỉ 2 nút Nhạc nền & Hiệu ứng */
+    .audio-bar {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 9999px;
+      background: rgba(8, 30, 22, 0.76);
+      border: 1px solid rgba(248, 232, 181, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid rgba(248, 232, 181, 0.22);
+      background: rgba(248, 232, 181, 0.11);
+      color: var(--gold-light);
+      font-family: 'Lora', serif;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .audio-btn:hover {
+      background: rgba(248, 232, 181, 0.2);
+    }
+
+    .audio-btn:active {
+      transform: scale(0.95);
+    }
+
+    .audio-btn.is-off {
+      opacity: 0.48;
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(248, 232, 181, 0.1);
+    }
+
+    /* Khung chính mobile-first */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 444px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: max(76px, calc(env(safe-area-inset-top) + 64px)) 16px max(36px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==================== GIAI ĐOẠN 1: PHONG BÌ 3D 2 MẶT ==================== */
+    .envelope-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .envelope-stage.is-hidden {
+      display: none;
+    }
+
+    .envelope-scene {
+      width: 100%;
+      max-width: 408px;
+      aspect-ratio: 1.44 / 1;
+      perspective: 1400px;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.58));
+    }
+
+    .envelope-rotator {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.36, 0.06, 0.22, 1);
+    }
+
+    .envelope-rotator.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .envelope-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 5px;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.5), transparent 55%),
+        linear-gradient(155deg, var(--env-ivory) 0%, var(--env-ivory-deep) 100%);
+      border: 1px solid var(--env-edge);
+      box-shadow:
+        inset 0 0 34px rgba(122, 96, 58, 0.22),
+        inset 0 0 2px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Vân giấy cotton cổ điển */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.26;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(102, 82, 54, 0.035) 0px, rgba(102, 82, 54, 0.035) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(102, 82, 54, 0.028) 0px, rgba(102, 82, 54, 0.028) 1px, transparent 1px, transparent 4px);
+    }
+
+    /* --- MẶT TRƯỚC PHONG BÌ --- */
+    .envelope-front {
+      transform: rotateY(0deg) translateZ(2px);
+      z-index: 2;
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 22px 24px;
+      overflow: hidden;
+      transition: opacity 0.12s ease;
+    }
+
+    .front-inner-border {
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(22, 74, 55, 0.16);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    /* Tem bưu chính cổ điển Anh Quốc + dấu hủy bưu điện góc trên phải */
+    .vintage-stamp-group {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 138px;
+      height: 102px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .postage-stamp-svg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 78px;
+      height: 96px;
+      transform: rotate(2.5deg);
+      filter: drop-shadow(0 3px 5px rgba(32, 24, 12, 0.22));
+    }
+
+    .postmark-cancel-svg {
+      position: absolute;
+      top: 22px;
+      left: 0;
+      width: 96px;
+      height: 58px;
+      opacity: 0.38;
+      transform: rotate(-6deg);
+    }
+
+    /* Địa chỉ người nhận viết tay nét bút lông ngỗng chuẩn thư Hogwarts */
+    .front-address {
+      position: relative;
+      z-index: 2;
+      margin-top: 26px;
+      padding-left: 8px;
+      color: #143d2f;
+      font-family: 'Dancing Script', cursive;
+      line-height: 1.38;
+      text-align: left;
+      transform: rotate(-1.5deg);
+      transform-origin: left center;
+      text-shadow: 0 1px 0.6px rgba(20, 61, 47, 0.12);
+    }
+
+    .front-address-to {
+      font-size: 18px;
+      font-weight: 500;
+      color: rgba(20, 61, 47, 0.72);
+      margin-bottom: 1px;
+      letter-spacing: 0.02em;
+    }
+
+    .front-address-name {
+      font-size: 26px;
+      font-weight: 700;
+      color: #143d2f;
+      margin-bottom: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .front-address-line {
+      font-size: 19.5px;
+      font-weight: 600;
+      color: #143d2f;
+      line-height: 1.42;
+    }
+
+    /* --- MẶT SAU PHONG BÌ --- */
+    .envelope-back {
+      transform: rotateY(180deg) translateZ(2px);
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+      cursor: pointer;
+    }
+
+    .envelope-back-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .env-folds {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Tờ thư trượt nhẹ lên khi mở nắp */
+    .letter-peek {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 78%;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #faf5e8 0%, #f1e6cd 100%);
+      border: 1px solid rgba(185, 165, 130, 0.55);
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.12);
+      z-index: 3;
+      transform: translateY(14%);
+      opacity: 0;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.35s ease 0.22s;
+      pointer-events: none;
+    }
+
+    .envelope-scene.is-opening .letter-peek {
+      transform: translateY(-38%);
+      opacity: 1;
+    }
+
+    /* Nắp tam giác trên mở 3D */
+    .env-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.36, 0, 0.22, 1);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .env-top-flap-shape {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f5ecd7 0%, #eadec4 75%, #dfd0b0 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      filter: drop-shadow(0 5px 8px rgba(52, 38, 20, 0.22));
+    }
+
+    .env-crest-wrap {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34%;
+      max-width: 132px;
+      z-index: 7;
+      opacity: 0.92;
+    }
+
+    .envelope-scene.is-opening .env-top-flap {
+      transform: rotateX(174deg);
+    }
+
+    /* Dấu niêm phong sáp đỏ rượu vang nổi khối 3D */
+    .wax-seal-btn {
+      position: absolute;
+      top: 59%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 50;
+      pointer-events: auto;
+      width: 88px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.25s ease, opacity 0.4s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .wax-seal-btn:active {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    .wax-aura {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(248, 232, 181, 0.36) 0%, rgba(248, 232, 181, 0) 68%);
+      animation: waxPulse 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes waxPulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.45; }
+      50% { transform: scale(1.16); opacity: 0.9; }
+    }
+
+    .envelope-scene.is-opening .wax-seal-btn {
+      animation: waxCrackBreak 0.42s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes waxCrackBreak {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      35% { transform: translate(-50%, -54%) scale(1.12) rotate(-6deg); opacity: 0.9; }
+      100% { transform: translate(-50%, -70%) scale(1.22) rotate(12deg); opacity: 0; }
+    }
+
+    .env-hint {
+      margin-top: 22px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      animation: hintFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes hintFloat {
+      0%, 100% { opacity: 0.75; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    /* ==================== GIAI ĐOẠN 2: TỜ THƯ CHÚC NĂM MỚI ==================== */
+    .letter-stage {
+      width: 100%;
+      display: none;
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-stage.is-visible {
+      display: block;
+    }
+
+    .letter-stage.is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .parchment-paper {
+      position: relative;
+      width: 100%;
+      border-radius: 6px;
+      padding: 28px 22px 26px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.55), transparent 52%),
+        linear-gradient(180deg, #faf5e8 0%, var(--paper-ivory) 52%, #efe5cd 100%);
+      border: 1px solid var(--paper-edge);
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.54),
+        0 4px 12px rgba(0, 0, 0, 0.25),
+        inset 0 0 36px rgba(132, 108, 72, 0.14);
+      overflow: hidden;
+    }
+
+    /* Viền khung mảnh tinh tế kiểu thư cổ Anh Quốc */
+    .paper-frame {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(22, 74, 55, 0.2);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .paper-frame::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(22, 74, 55, 0.08);
+      border-radius: 2px;
+    }
+
+    .letter-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(22, 74, 55, 0.18);
+    }
+
+    .academy-name {
+      margin-top: 6px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink-hogwarts);
+      text-transform: uppercase;
+    }
+
+    .academy-sub {
+      margin-top: 3px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .letter-recipient-box {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 16px;
+      color: var(--ink-hogwarts);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    .letter-recipient-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+
+    .letter-salutation {
+      position: relative;
+      z-index: 2;
+      margin: 0 0 14px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18.5px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--ink-hogwarts);
+    }
+
+    .letter-content {
+      position: relative;
+      z-index: 2;
+      font-family: 'Lora', 'EB Garamond', Georgia, serif;
+      font-size: 15.8px;
+      line-height: 1.85;
+      color: var(--ink-body);
+      text-align: left;
+    }
+
+    .letter-p {
+      margin: 0 0 15px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .letter-stage.is-revealed .letter-p {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Drop Cap cổ điển cho chữ cái đầu đoạn mở bài */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 3.15em;
+      line-height: 0.84;
+      font-weight: 700;
+      color: var(--ink-hogwarts);
+      padding-top: 4px;
+      padding-right: 8px;
+      padding-bottom: 2px;
+    }
+
+    /* Đoạn tâm sự động viên nổi bật tinh tế */
+    .letter-heartfelt {
+      margin: 18px 0;
+      padding: 12px 14px 12px 16px;
+      border-left: 2.5px solid rgba(22, 74, 55, 0.55);
+      background: rgba(22, 74, 55, 0.045);
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Chữ ký Bảo Za */
+    .signature-block {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .sig-closing {
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .sig-name-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .sig-handwriting {
+      font-family: 'Charm', cursive;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink-hogwarts);
+      line-height: 1.15;
+    }
+
+    /* Mục phụ chuẩn thư Hogwarts: Hành trang năm mới */
+    .supply-section {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(22, 74, 55, 0.28);
+    }
+
+    .supply-heading {
+      font-family: 'Charm', cursive;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-hogwarts);
+      margin: 0 0 10px;
+      line-height: 1.35;
+    }
+
+    .supply-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.8px;
+      line-height: 1.75;
+      color: var(--ink-body);
+    }
+
+    .supply-list li {
+      margin-bottom: 6px;
+      padding-left: 4px;
+    }
+
+    /* ==================== VÉ TÀU HOÀNG KIM SÂN GA 9¾ ==================== */
+    .ticket-wrap {
+      margin-top: 22px;
+      width: 100%;
+    }
+
+    .golden-ticket {
+      position: relative;
+      width: 100%;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      outline: none;
+      transition: transform 0.22s ease;
+    }
+
+    .golden-ticket:hover {
+      transform: translateY(-2px);
+    }
+
+    .golden-ticket:active {
+      transform: scale(0.98);
+    }
+
+    .ticket-body {
+      position: relative;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f9ebb9 0%, #e7c56b 38%, #c7983b 72%, #f6e4a8 100%);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      color: #2d1c09;
+      overflow: hidden;
+    }
+
+    /* Khía tròn 2 bên giống vé tàu thật */
+    .ticket-body::before,
+    .ticket-body::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--desk-mid);
+      transform: translateY(-50%);
+      box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.4);
+      z-index: 3;
+    }
+    .ticket-body::before { left: -9px; }
+    .ticket-body::after { right: -9px; }
+
+    /* Ánh kim lướt qua khi chạm */
+    .ticket-shimmer {
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.65) 50%, transparent 80%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .golden-ticket.is-shimmering .ticket-shimmer {
+      animation: shimmerSweep 0.85s ease-out forwards;
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -100%; }
+      100% { left: 150%; }
+    }
+
+    .ticket-inner-frame {
+      position: relative;
+      z-index: 1;
+      border: 1.5px solid rgba(45, 28, 9, 0.76);
+      outline: 1px solid rgba(45, 28, 9, 0.34);
+      outline-offset: -4px;
+      padding: 12px 14px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .ticket-top-line {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4a2e0e;
+    }
+
+    .ticket-title {
+      margin: 5px 0 7px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #241406;
+    }
+
+    .ticket-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: 'Lora', serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3a230b;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(45, 28, 9, 0.4);
+    }
+
+    .ticket-hint {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      font-style: italic;
+      color: rgba(248, 232, 181, 0.78);
+      min-height: 18px;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Nút gấp lại phong bì */
+    .replay-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .fold-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      background: rgba(248, 232, 181, 0.1);
+      border: 1px solid rgba(248, 232, 181, 0.34);
+      color: var(--gold-light);
+      font-family: 'Lora', serif;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .fold-btn:hover {
+      background: rgba(248, 232, 181, 0.2);
+    }
+
+    .fold-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Hạt lấp lánh bung ra khi mở sáp / chạm vé tàu */
+    .spark-mote {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      will-change: transform, opacity;
+      animation: sparkFly 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.45) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Thẻ nhạc nền (tự phát khi mở dấu sáp nếu bạn đã đặt file nhạc cùng thư mục) -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- Bụi phép thuật vàng lấp lánh -->
+  <canvas id="stardust-canvas"></canvas>
+
+  <!-- Bút lông ngỗng đỏ ngòi đồng đặt tinh tế ở góc nền -->
+  <svg class="desk-quill" viewBox="0 0 90 220" fill="none" aria-hidden="true">
+    <path
+      d="M52 8 C28 32, 16 74, 24 128 C34 122, 46 112, 54 96 C64 76, 68 38, 52 8 Z"
+      fill="url(#quillRed)"
+    />
+    <path d="M51 12 C42 54, 38 92, 42 152" stroke="#f5e2a8" stroke-width="2" stroke-linecap="round" opacity="0.86" />
+    <path d="M38 42 L25 52 M42 66 L23 79 M44 90 L26 105" stroke="#53070d" stroke-width="1.2" opacity="0.48" />
+    <path d="M39 148 L46 148 L49 182 L37 182 Z" fill="url(#quillBrass)" />
+    <path d="M37 182 L49 182 L43 212 Z" fill="#d9b45b" stroke="#6f4d14" stroke-width="0.8" />
+    <line x1="43" y1="188" x2="43" y2="210" stroke="#52380c" stroke-width="1" />
+    <circle cx="43" cy="191" r="1.6" fill="#52380c" />
+    <defs>
+      <linearGradient id="quillRed" x1="20" y1="10" x2="62" y2="128" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#c41e2b" />
+        <stop offset="55%" stop-color="#8b0e19" />
+        <stop offset="100%" stop-color="#52060c" />
+      </linearGradient>
+      <linearGradient id="quillBrass" x1="37" y1="148" x2="49" y2="182" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#f7e7b4" />
+        <stop offset="50%" stop-color="#cfa347" />
+        <stop offset="100%" stop-color="#8f671e" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Thanh điều khiển âm thanh: đúng 2 nút Nhạc nền & Hiệu ứng -->
+  <div class="audio-bar" role="toolbar" aria-label="Điều khiển âm thanh">
+    <button id="btn-music" class="audio-btn" type="button" title="Bật / Tắt nhạc nền">
+      <span id="icon-music" aria-hidden="true">🎵</span>
+      <span>Nhạc nền</span>
+    </button>
+    <button id="btn-sfx" class="audio-btn" type="button" title="Bật / Tắt âm hiệu ứng">
+      <span id="icon-sfx" aria-hidden="true">✨</span>
+      <span>Hiệu ứng</span>
+    </button>
+  </div>
+
+  <main class="stage">
+    <!-- ==================== GIAI ĐOẠN 1: PHONG BÌ 3D 2 MẶT ==================== -->
+    <section id="envelope-stage" class="envelope-stage" aria-label="Phong bì thư chúc năm mới">
+      <div id="envelope-scene" class="envelope-scene">
+        <div id="envelope-rotator" class="envelope-rotator">
+
+          <!-- MẶT TRƯỚC PHONG BÌ -->
+          <div id="envelope-front" class="envelope-face envelope-front" role="button" tabindex="0" aria-label="Chạm để lật phong bì">
+            <div class="paper-grain"></div>
+            <div class="front-inner-border"></div>
+
+            <!-- Tem bưu chính cổ điển Anh Quốc + Dấu hủy bưu điện góc trên phải -->
+            <div class="vintage-stamp-group" aria-hidden="true">
+              <!-- Tem thư răng cưa cổ điển -->
+              <svg class="postage-stamp-svg" viewBox="0 0 104 128" fill="none">
+                <defs>
+                  <!-- Mask tạo viền răng cưa bưu chính thật -->
+                  <mask id="stamp-perf-mask">
+                    <rect x="0" y="0" width="104" height="128" fill="white" />
+                    <!-- Răng cưa cạnh trên -->
+                    <circle cx="8" cy="0" r="3.2" fill="black" />
+                    <circle cx="19" cy="0" r="3.2" fill="black" />
+                    <circle cx="30" cy="0" r="3.2" fill="black" />
+                    <circle cx="41" cy="0" r="3.2" fill="black" />
+                    <circle cx="52" cy="0" r="3.2" fill="black" />
+                    <circle cx="63" cy="0" r="3.2" fill="black" />
+                    <circle cx="74" cy="0" r="3.2" fill="black" />
+                    <circle cx="85" cy="0" r="3.2" fill="black" />
+                    <circle cx="96" cy="0" r="3.2" fill="black" />
+                    <!-- Răng cưa cạnh dưới -->
+                    <circle cx="8" cy="128" r="3.2" fill="black" />
+                    <circle cx="19" cy="128" r="3.2" fill="black" />
+                    <circle cx="30" cy="128" r="3.2" fill="black" />
+                    <circle cx="41" cy="128" r="3.2" fill="black" />
+                    <circle cx="52" cy="128" r="3.2" fill="black" />
+                    <circle cx="63" cy="128" r="3.2" fill="black" />
+                    <circle cx="74" cy="128" r="3.2" fill="black" />
+                    <circle cx="85" cy="128" r="3.2" fill="black" />
+                    <circle cx="96" cy="128" r="3.2" fill="black" />
+                    <!-- Răng cưa cạnh trái -->
+                    <circle cx="0" cy="10" r="3.2" fill="black" />
+                    <circle cx="0" cy="21" r="3.2" fill="black" />
+                    <circle cx="0" cy="32" r="3.2" fill="black" />
+                    <circle cx="0" cy="43" r="3.2" fill="black" />
+                    <circle cx="0" cy="54" r="3.2" fill="black" />
+                    <circle cx="0" cy="65" r="3.2" fill="black" />
+                    <circle cx="0" cy="76" r="3.2" fill="black" />
+                    <circle cx="0" cy="87" r="3.2" fill="black" />
+                    <circle cx="0" cy="98" r="3.2" fill="black" />
+                    <circle cx="0" cy="109" r="3.2" fill="black" />
+                    <circle cx="0" cy="120" r="3.2" fill="black" />
+                    <!-- Răng cưa cạnh phải -->
+                    <circle cx="104" cy="10" r="3.2" fill="black" />
+                    <circle cx="104" cy="21" r="3.2" fill="black" />
+                    <circle cx="104" cy="32" r="3.2" fill="black" />
+                    <circle cx="104" cy="43" r="3.2" fill="black" />
+                    <circle cx="104" cy="54" r="3.2" fill="black" />
+                    <circle cx="104" cy="65" r="3.2" fill="black" />
+                    <circle cx="104" cy="76" r="3.2" fill="black" />
+                    <circle cx="104" cy="87" r="3.2" fill="black" />
+                    <circle cx="104" cy="98" r="3.2" fill="black" />
+                    <circle cx="104" cy="109" r="3.2" fill="black" />
+                    <circle cx="104" cy="120" r="3.2" fill="black" />
+                  </mask>
+                </defs>
+
+                <!-- Thân tem kem sáng cắt răng cưa -->
+                <rect x="0" y="0" width="104" height="128" fill="#fbf5e6" mask="url(#stamp-perf-mask)" />
+
+                <!-- Khung viền kép khắc mảnh xanh lục bảo + vàng đồng cổ -->
+                <rect x="8.5" y="8.5" width="87" height="111" rx="1.5" fill="none" stroke="#1b4d3e" stroke-width="1.35" />
+                <rect x="11.5" y="11.5" width="81" height="105" rx="1" fill="none" stroke="#b08d57" stroke-width="0.85" />
+
+                <!-- Chấm trang trí 4 góc khung trong -->
+                <circle cx="14.5" cy="14.5" r="1" fill="#b08d57" />
+                <circle cx="89.5" cy="14.5" r="1" fill="#b08d57" />
+                <circle cx="14.5" cy="113.5" r="1" fill="#b08d57" />
+                <circle cx="89.5" cy="113.5" r="1" fill="#b08d57" />
+
+                <!-- Dòng chữ trên cùng: BƯU CỤC MÈO CÚ -->
+                <text x="52" y="23" text-anchor="middle" fill="#1b4d3e" font-family="Playfair Display, Georgia, serif" font-size="7.1" font-weight="700" letter-spacing="0.7">BƯU CỤC MÈO CÚ</text>
+                <line x1="18" y1="26.5" x2="86" y2="26.5" stroke="#b08d57" stroke-width="0.65" opacity="0.85" />
+
+                <!-- Nền khắc vòm cổ điển bên trong tem -->
+                <path d="M 18 96 V 54 A 34 25 0 0 1 86 54 V 96 Z" fill="#1b4d3e" fill-opacity="0.06" stroke="#1b4d3e" stroke-width="0.75" stroke-opacity="0.35" />
+
+                <!-- Vầng trăng khuyết & các ngôi sao vàng đồng cổ -->
+                <path d="M 72 37 A 11 11 0 1 0 80 54 A 8.5 8.5 0 1 1 72 37 Z" fill="#b08d57" opacity="0.88" />
+                <path d="M 28 42 L 29.2 44.8 L 32 46 L 29.2 47.2 L 28 50 L 26.8 47.2 L 24 46 L 26.8 44.8 Z" fill="#b08d57" />
+                <circle cx="38" cy="37" r="1.1" fill="#b08d57" />
+                <circle cx="77" cy="64" r="1" fill="#b08d57" />
+                <circle cx="24" cy="60" r="0.9" fill="#1b4d3e" opacity="0.45" />
+
+                <!-- Hình khắc nét thanh lịch: Bóng chú mèo ngồi duyên dáng có đôi cánh cú nhỏ -->
+                <!-- Đôi cánh cú nhỏ gọn xòe sau lưng mèo -->
+                <path d="M 46 66 C 35 61, 25 65, 23 73 C 29 73, 35 74, 41 77 C 34 78, 30 81, 28 85 C 35 84, 41 82, 46 80 Z" fill="#1b4d3e" opacity="0.82" />
+                <path d="M 58 66 C 69 61, 79 65, 81 73 C 75 73, 69 74, 63 77 C 70 78, 74 81, 76 85 C 69 84, 63 82, 58 80 Z" fill="#1b4d3e" opacity="0.82" />
+                <path d="M 28 70 Q 36 70 42 73 M 76 70 Q 68 70 62 73" stroke="#fbf5e6" stroke-width="0.6" opacity="0.7" />
+
+                <!-- Thân mèo ngồi thanh mảnh -->
+                <path d="M 47 56 L 44.5 47 L 50.5 52.5 Z" fill="#1b4d3e" />
+                <path d="M 57 56 L 59.5 47 L 53.5 52.5 Z" fill="#1b4d3e" />
+                <circle cx="52" cy="57.5" r="6.8" fill="#1b4d3e" />
+                <path d="M 46.5 63 C 43.5 72, 42.5 85, 44 95 L 60 95 C 61.5 85, 60.5 72, 57.5 63 Z" fill="#1b4d3e" />
+                <!-- Đuôi mèo uốn cong duyên dáng -->
+                <path d="M 59 93 C 68 93, 73 86, 69 79 C 67 76, 65 77, 66 80 C 68 84, 65 89, 59 89" fill="none" stroke="#1b4d3e" stroke-width="2.4" stroke-linecap="round" />
+                <!-- Vòng cổ vàng đồng nhỏ -->
+                <path d="M 47 63.5 Q 52 65.5 57 63.5" stroke="#b08d57" stroke-width="1.2" fill="none" stroke-linecap="round" />
+
+                <!-- Đường kẻ chân tem & chữ 9¾ - 2027 -->
+                <line x1="18" y1="100.5" x2="86" y2="100.5" stroke="#b08d57" stroke-width="0.65" opacity="0.85" />
+                <text x="20" y="111.5" text-anchor="start" fill="#1b4d3e" font-family="Playfair Display, Georgia, serif" font-size="8.2" font-weight="700">9¾</text>
+                <text x="52" y="111" text-anchor="middle" fill="#b08d57" font-size="7">✦</text>
+                <text x="84" y="111.5" text-anchor="end" fill="#1b4d3e" font-family="Playfair Display, Georgia, serif" font-size="8.2" font-weight="700">2027</text>
+              </svg>
+
+              <!-- Dấu hủy bưu điện cổ điển bán trong suốt đè nhẹ lên cạnh trái con tem -->
+              <svg class="postmark-cancel-svg" viewBox="0 0 116 68" fill="none">
+                <defs>
+                  <path id="cancelTopArc" d="M 12,34 A 20,20 0 1,1 52,34" />
+                  <path id="cancelBotArc" d="M 14,36 A 18,18 0 0,0 50,36" />
+                </defs>
+                <!-- Vòng tròn bưu cục nhỏ -->
+                <circle cx="32" cy="34" r="25" stroke="#1b4d3e" stroke-width="1.2" />
+                <circle cx="32" cy="34" r="16" stroke="#1b4d3e" stroke-width="0.8" />
+                <text fill="#1b4d3e" font-family="Playfair Display, serif" font-size="6.2" font-weight="700" letter-spacing="0.9">
+                  <textPath href="#cancelTopArc" startOffset="50%" text-anchor="middle">SÀI GÒN</textPath>
+                </text>
+                <text fill="#1b4d3e" font-family="Lora, serif" font-size="6.2" font-weight="700" letter-spacing="1.2">
+                  <textPath href="#cancelBotArc" startOffset="50%" text-anchor="middle">• 2027 •</textPath>
+                </text>
+                <text x="32" y="36.5" text-anchor="middle" fill="#1b4d3e" font-size="7">★</text>
+
+                <!-- 3 đường sóng lượn bưu chính cổ điển đè sang cạnh trái tem -->
+                <path d="M 59 23 Q 72 17, 85 23 T 113 23" stroke="#1b4d3e" stroke-width="1.25" fill="none" stroke-linecap="round" />
+                <path d="M 59 34 Q 72 28, 85 34 T 113 34" stroke="#1b4d3e" stroke-width="1.25" fill="none" stroke-linecap="round" />
+                <path d="M 59 45 Q 72 39, 85 45 T 113 45" stroke="#1b4d3e" stroke-width="1.25" fill="none" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- Địa chỉ người nhận mực xanh lục bảo viết tay -->
+            <div class="front-address">
+              <div class="front-address-to">To:</div>
+              <div class="front-address-name">Ms. Lê Ngọc Anh</div>
+              <div class="front-address-line">236 đường Phạm Công Trứ</div>
+              <div class="front-address-line">Sài Gòn</div>
+            </div>
+          </div>
+
+          <!-- MẶT SAU PHONG BÌ -->
+          <div id="envelope-back" class="envelope-face envelope-back">
+            <div class="envelope-back-clip">
+              <div class="paper-grain"></div>
+
+              <!-- Tờ thư trượt nhẹ lên khi mở nắp -->
+              <div class="letter-peek" aria-hidden="true"></div>
+
+              <!-- Nếp gấp phong bì cổ điển -->
+              <svg class="env-folds" viewBox="0 0 400 278" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,0 192,142 0,278" fill="rgba(214, 198, 168, 0.36)" stroke="rgba(148, 126, 92, 0.34)" stroke-width="1" />
+                <polygon points="400,0 208,142 400,278" fill="rgba(210, 194, 164, 0.38)" stroke="rgba(148, 126, 92, 0.34)" stroke-width="1" />
+                <polygon points="0,278 200,136 400,278" fill="rgba(243, 233, 210, 0.9)" stroke="rgba(148, 126, 92, 0.42)" stroke-width="1" />
+              </svg>
+            </div>
+
+            <!-- Nắp tam giác trên + Huy hiệu MÈO CÚ -->
+            <div class="env-top-flap">
+              <div class="env-top-flap-shape"></div>
+              <div class="env-crest-wrap" aria-hidden="true">
+                <svg viewBox="0 0 220 155" width="100%" height="auto" fill="none">
+                  <defs>
+                    <path id="ribbon-arc-env" d="M 40 48 Q 110 26 180 48" />
+                  </defs>
+
+                  <!-- Đôi cánh cú xòe hai bên khiên -->
+                  <path d="M 76 74 C 52 62, 26 66, 16 80 C 30 82, 42 84, 52 88 C 38 90, 28 94, 24 102 C 38 102, 50 100, 62 102 C 52 108, 44 114, 42 120 C 56 118, 68 112, 78 106 Z" fill="#1b4d3e" opacity="0.9" />
+                  <path d="M 144 74 C 168 62, 194 66, 204 80 C 190 82, 178 84, 168 88 C 182 90, 192 94, 196 102 C 182 102, 170 100, 158 102 C 168 108, 176 114, 178 120 C 164 118, 152 112, 142 106 Z" fill="#1b4d3e" opacity="0.9" />
+                  <path d="M 32 78 Q 52 78 68 84 M 36 96 Q 52 94 66 96" stroke="#b89352" stroke-width="0.9" opacity="0.65" />
+                  <path d="M 188 78 Q 168 78 152 84 M 184 96 Q 168 94 154 96" stroke="#b89352" stroke-width="0.9" opacity="0.65" />
+
+                  <!-- Dải ruy-băng cong trên đỉnh -->
+                  <path d="M 36 30 Q 110 8 184 30 L 176 56 Q 110 34 44 56 Z" fill="#f3e9d2" stroke="#1b4d3e" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M 41 33 Q 110 13 179 33" stroke="#b89352" stroke-width="0.7" opacity="0.75" fill="none" />
+                  <text fill="#1b4d3e" font-family="Playfair Display, Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="2.5">
+                    <textPath href="#ribbon-arc-env" startOffset="50%" text-anchor="middle">MÈO CÚ</textPath>
+                  </text>
+
+                  <!-- Khiên hoàng gia cổ điển viền đôi -->
+                  <path d="M 110 56 L 148 64 V 98 C 148 122 132 136 110 144 C 88 136 72 122 72 98 V 64 Z" fill="#f5ebd6" stroke="#1b4d3e" stroke-width="2.2" />
+                  <path d="M 110 61 L 143 68 V 97 C 143 118 129 130 110 138 C 91 130 77 118 77 97 V 68 Z" fill="none" stroke="#b89352" stroke-width="1.3" />
+
+                  <!-- Ngôi sao phép thuật đỉnh khiên -->
+                  <path d="M 110 49 L 112 54 L 117 56 L 112 58 L 110 63 L 108 58 L 103 56 L 108 54 Z" fill="#b89352" />
+
+                  <!-- Biểu tượng Mèo Cú khắc nét cổ điển ở giữa khiên -->
+                  <path d="M 93 88 L 89 72 L 103 81 Z" fill="#1b4d3e" />
+                  <path d="M 94 85 L 92 76 L 100 81 Z" fill="#b89352" opacity="0.75" />
+                  <path d="M 127 88 L 131 72 L 117 81 Z" fill="#1b4d3e" />
+                  <path d="M 126 85 L 128 76 L 120 81 Z" fill="#b89352" opacity="0.75" />
+                  <ellipse cx="110" cy="96" rx="19" ry="15.5" fill="#1b4d3e" />
+                  <circle cx="102.5" cy="94" r="3.4" fill="#f5ebd6" />
+                  <circle cx="103" cy="94" r="1.8" fill="#1b4d3e" />
+                  <circle cx="101.8" cy="92.8" r="0.9" fill="#f5ebd6" />
+                  <circle cx="117.5" cy="94" r="3.4" fill="#f5ebd6" />
+                  <circle cx="117" cy="94" r="1.8" fill="#1b4d3e" />
+                  <circle cx="116.2" cy="92.8" r="0.9" fill="#f5ebd6" />
+                  <path d="M 108 99 L 112 99 L 110 101.5 Z" fill="#b89352" />
+                  <path d="M 105.5 103 Q 108 105.5 110 102.5 Q 112 105.5 114.5 103" stroke="#f5ebd6" stroke-width="1.2" fill="none" stroke-linecap="round" />
+                  <path d="M 85 95 L 94 96 M 84 99 L 94 99 M 86 103 L 95 101.5" stroke="#b89352" stroke-width="1" stroke-linecap="round" />
+                  <path d="M 135 95 L 126 96 M 136 99 L 126 99 M 134 103 L 125 101.5" stroke="#b89352" stroke-width="1" stroke-linecap="round" />
+
+                  <!-- Dấu chân mèo nhỏ ở đáy khiên -->
+                  <ellipse cx="110" cy="126" rx="4.2" ry="3" fill="#b89352" />
+                  <circle cx="105.5" cy="121.5" r="1.4" fill="#b89352" />
+                  <circle cx="108.5" cy="119.5" r="1.4" fill="#b89352" />
+                  <circle cx="111.5" cy="119.5" r="1.4" fill="#b89352" />
+                  <circle cx="114.5" cy="121.5" r="1.4" fill="#b89352" />
+
+                  <!-- Nhánh nguyệt quế & sao nhỏ ôm đáy khiên -->
+                  <path d="M 66 122 C 74 136, 88 144, 102 148" stroke="#b89352" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                  <path d="M 154 122 C 146 136, 132 144, 118 148" stroke="#b89352" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                  <circle cx="62" cy="126" r="1.6" fill="#b89352" />
+                  <circle cx="158" cy="126" r="1.6" fill="#b89352" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Dấu niêm phong sáp đỏ rượu vang chân thực 3D -->
+            <button
+              id="wax-seal-btn"
+              class="wax-seal-btn"
+              type="button"
+              aria-label="Chạm vào dấu sáp để mở thư"
+            >
+              <span class="wax-aura"></span>
+              <svg viewBox="0 0 120 120" width="82" height="82" style="filter: drop-shadow(0 7px 11px rgba(32, 4, 8, 0.58));">
+                <defs>
+                  <!-- Gradient thân sáp chảy -->
+                  <radialGradient id="waxOuterGrad" cx="35%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#c42535" />
+                    <stop offset="38%" stop-color="#8e101d" />
+                    <stop offset="78%" stop-color="#650712" />
+                    <stop offset="100%" stop-color="#45030a" />
+                  </radialGradient>
+                  <!-- Gradient lòng dấu lõm xuống -->
+                  <radialGradient id="waxInnerWell" cx="62%" cy="66%" r="65%">
+                    <stop offset="0%" stop-color="#8a111e" />
+                    <stop offset="60%" stop-color="#6a0813" />
+                    <stop offset="100%" stop-color="#44030a" />
+                  </radialGradient>
+                  <!-- Viền gờ sáp nổi -->
+                  <linearGradient id="waxRimBevel" x1="15%" y1="12%" x2="85%" y2="88%">
+                    <stop offset="0%" stop-color="#e35b67" stop-opacity="0.72" />
+                    <stop offset="45%" stop-color="#9e1422" stop-opacity="0.3" />
+                    <stop offset="100%" stop-color="#360208" stop-opacity="0.85" />
+                  </linearGradient>
+                  <!-- Ánh sáng dập nổi chữ N cùng tông sáp -->
+                  <linearGradient id="waxEmbossGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#d84a58" />
+                    <stop offset="50%" stop-color="#9b1523" />
+                    <stop offset="100%" stop-color="#58060f" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Lớp viền sáp nóng chảy hữu cơ bất đối xứng -->
+                <path
+                  d="M61 6 C73 5, 84 11, 93 17 C101 23, 108 32, 111 44 C114 55, 115 68, 109 79 C104 90, 96 99, 85 106 C74 112, 60 116, 47 113 C35 111, 22 106, 15 95 C8 85, 5 72, 7 59 C9 46, 11 33, 19 23 C27 13, 40 9, 52 7 C55 6, 58 6, 61 6 Z"
+                  fill="url(#waxOuterGrad)"
+                />
+                <!-- Gờ sáp dày bao quanh lòng dấu -->
+                <path
+                  d="M60 17 C83 16, 103 35, 103 59 C103 83, 84 103, 60 103 C36 103, 17 84, 17 60 C17 36, 36 18, 60 17 Z"
+                  fill="none"
+                  stroke="url(#waxRimBevel)"
+                  stroke-width="6.5"
+                />
+                <!-- Phần lòng dấu lõm xuống -->
+                <circle cx="60" cy="60" r="35" fill="url(#waxInnerWell)" stroke="#3d0309" stroke-width="1.4" />
+                <circle cx="60" cy="60" r="31.5" fill="none" stroke="rgba(235, 115, 125, 0.25)" stroke-width="1" />
+
+                <!-- Specular highlight bóng sáp tự nhiên -->
+                <ellipse cx="40" cy="27" rx="13" ry="4.5" transform="rotate(-24 40 27)" fill="rgba(255, 220, 220, 0.26)" />
+                <ellipse cx="86" cy="92" rx="9" ry="3" transform="rotate(-32 86 92)" fill="rgba(255, 195, 195, 0.12)" />
+
+                <!-- Họa tiết dập nổi 3D cùng tông đỏ sáp: chữ N có 2 tai mèo nhỏ xinh -->
+                <!-- Lớp bóng đổ dập nổi -->
+                <g transform="translate(1.5, 1.8)" opacity="0.72">
+                  <path d="M47 42 L44 32 L54 38 Z" fill="#320207" />
+                  <path d="M73 42 L76 32 L66 38 Z" fill="#320207" />
+                  <text x="60" y="75" text-anchor="middle" fill="#320207" font-family="Playfair Display, Georgia, serif" font-size="40" font-weight="700">N</text>
+                </g>
+                <!-- Lớp ánh sáng cạnh trên -->
+                <g transform="translate(-0.8, -0.8)" opacity="0.55">
+                  <path d="M47 42 L44 32 L54 38 Z" fill="#eb737e" />
+                  <path d="M73 42 L76 32 L66 38 Z" fill="#eb737e" />
+                  <text x="60" y="75" text-anchor="middle" fill="#eb737e" font-family="Playfair Display, Georgia, serif" font-size="40" font-weight="700">N</text>
+                </g>
+                <!-- Lớp chính cùng tông đỏ sáp -->
+                <path d="M47 42 L44 32 L54 38 Z" fill="url(#waxEmbossGrad)" />
+                <path d="M73 42 L76 32 L66 38 Z" fill="url(#waxEmbossGrad)" />
+                <text x="60" y="75" text-anchor="middle" fill="url(#waxEmbossGrad)" font-family="Playfair Display, Georgia, serif" font-size="40" font-weight="700">N</text>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <p id="env-hint" class="env-hint">Chạm vào phong bì để lật thư ✨</p>
+    </section>
+
+    <!-- ==================== GIAI ĐOẠN 2: TỜ THƯ CHÚC NĂM MỚI ==================== -->
+    <section id="letter-stage" class="letter-stage" aria-label="Nội dung thư chúc năm mới 2027">
+      <article class="parchment-paper">
+        <div class="paper-grain"></div>
+        <div class="paper-frame"></div>
+
+        <!-- Đầu thư: Huy hiệu MÈO CÚ đầy đủ + Tên Học Viện -->
+        <header class="letter-header">
+          <svg viewBox="0 0 220 155" width="148" height="104" fill="none" aria-label="Huy hiệu Mèo Cú">
+            <defs>
+              <path id="ribbon-arc-letter" d="M 40 48 Q 110 26 180 48" />
+            </defs>
+
+            <!-- Đôi cánh cú xòe hai bên khiên -->
+            <path d="M 76 74 C 52 62, 26 66, 16 80 C 30 82, 42 84, 52 88 C 38 90, 28 94, 24 102 C 38 102, 50 100, 62 102 C 52 108, 44 114, 42 120 C 56 118, 68 112, 78 106 Z" fill="#1b4d3e" opacity="0.9" />
+            <path d="M 144 74 C 168 62, 194 66, 204 80 C 190 82, 178 84, 168 88 C 182 90, 192 94, 196 102 C 182 102, 170 100, 158 102 C 168 108, 176 114, 178 120 C 164 118, 152 112, 142 106 Z" fill="#1b4d3e" opacity="0.9" />
+            <path d="M 32 78 Q 52 78 68 84 M 36 96 Q 52 94 66 96" stroke="#b89352" stroke-width="0.9" opacity="0.65" />
+            <path d="M 188 78 Q 168 78 152 84 M 184 96 Q 168 94 154 96" stroke="#b89352" stroke-width="0.9" opacity="0.65" />
+
+            <!-- Dải ruy-băng cong trên đỉnh -->
+            <path d="M 36 30 Q 110 8 184 30 L 176 56 Q 110 34 44 56 Z" fill="#f7f1e1" stroke="#1b4d3e" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M 41 33 Q 110 13 179 33" stroke="#b89352" stroke-width="0.7" opacity="0.75" fill="none" />
+            <text fill="#1b4d3e" font-family="Playfair Display, Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="2.5">
+              <textPath href="#ribbon-arc-letter" startOffset="50%" text-anchor="middle">MÈO CÚ</textPath>
+            </text>
+
+            <!-- Khiên hoàng gia cổ điển viền đôi -->
+            <path d="M 110 56 L 148 64 V 98 C 148 122 132 136 110 144 C 88 136 72 122 72 98 V 64 Z" fill="#f7f1e1" stroke="#1b4d3e" stroke-width="2.2" />
+            <path d="M 110 61 L 143 68 V 97 C 143 118 129 130 110 138 C 91 130 77 118 77 97 V 68 Z" fill="none" stroke="#b89352" stroke-width="1.3" />
+
+            <!-- Ngôi sao phép thuật đỉnh khiên -->
+            <path d="M 110 49 L 112 54 L 117 56 L 112 58 L 110 63 L 108 58 L 103 56 L 108 54 Z" fill="#b89352" />
+
+            <!-- Biểu tượng Mèo Cú khắc nét cổ điển ở giữa khiên -->
+            <path d="M 93 88 L 89 72 L 103 81 Z" fill="#1b4d3e" />
+            <path d="M 94 85 L 92 76 L 100 81 Z" fill="#b89352" opacity="0.75" />
+            <path d="M 127 88 L 131 72 L 117 81 Z" fill="#1b4d3e" />
+            <path d="M 126 85 L 128 76 L 120 81 Z" fill="#b89352" opacity="0.75" />
+            <ellipse cx="110" cy="96" rx="19" ry="15.5" fill="#1b4d3e" />
+            <circle cx="102.5" cy="94" r="3.4" fill="#f7f1e1" />
+            <circle cx="103" cy="94" r="1.8" fill="#1b4d3e" />
+            <circle cx="101.8" cy="92.8" r="0.9" fill="#f7f1e1" />
+            <circle cx="117.5" cy="94" r="3.4" fill="#f7f1e1" />
+            <circle cx="117" cy="94" r="1.8" fill="#1b4d3e" />
+            <circle cx="116.2" cy="92.8" r="0.9" fill="#f7f1e1" />
+            <path d="M 108 99 L 112 99 L 110 101.5 Z" fill="#b89352" />
+            <path d="M 105.5 103 Q 108 105.5 110 102.5 Q 112 105.5 114.5 103" stroke="#f7f1e1" stroke-width="1.2" fill="none" stroke-linecap="round" />
+            <path d="M 85 95 L 94 96 M 84 99 L 94 99 M 86 103 L 95 101.5" stroke="#b89352" stroke-width="1" stroke-linecap="round" />
+            <path d="M 135 95 L 126 96 M 136 99 L 126 99 M 134 103 L 125 101.5" stroke="#b89352" stroke-width="1" stroke-linecap="round" />
+
+            <!-- Dấu chân mèo nhỏ ở đáy khiên -->
+            <ellipse cx="110" cy="126" rx="4.2" ry="3" fill="#b89352" />
+            <circle cx="105.5" cy="121.5" r="1.4" fill="#b89352" />
+            <circle cx="108.5" cy="119.5" r="1.4" fill="#b89352" />
+            <circle cx="111.5" cy="119.5" r="1.4" fill="#b89352" />
+            <circle cx="114.5" cy="121.5" r="1.4" fill="#b89352" />
+
+            <!-- Nhánh nguyệt quế & sao nhỏ ôm đáy khiên -->
+            <path d="M 66 122 C 74 136, 88 144, 102 148" stroke="#b89352" stroke-width="1.3" fill="none" stroke-linecap="round" />
+            <path d="M 154 122 C 146 136, 132 144, 118 148" stroke="#b89352" stroke-width="1.3" fill="none" stroke-linecap="round" />
+            <circle cx="62" cy="126" r="1.6" fill="#b89352" />
+            <circle cx="158" cy="126" r="1.6" fill="#b89352" />
+          </svg>
+          <div class="academy-name">HỌC VIỆN PHÉP THUẬT &amp; BƯU CỤC MÈO CÚ</div>
+          <div class="academy-sub">Thư Chúc Mừng Năm Mới • 2027</div>
+        </header>
+
+        <!-- Thông tin người nhận -->
+        <div class="letter-recipient-box">
+          <div class="letter-recipient-name">Ms. Lê Ngọc Anh</div>
+          <div>236 đường Phạm Công Trứ, Sài Gòn</div>
+        </div>
+
+        <!-- Lời chào -->
+        <h1 class="letter-salutation">Gửi Na,</h1>
+
+        <!-- Nội dung thư chính (duy nhất 1 bản) -->
+        <div class="letter-content">
+          <p class="letter-p drop-cap" style="transition-delay: 0.1s;">
+            Chúc mừng năm mới 2027! Hy vọng năm nay sẽ mang đến cho em những điều dịu dàng và tuyệt vời nhất, lấp đầy mỗi ngày bằng tiếng cười, niềm vui và cả những bất ngờ nhỏ khiến em phải mỉm cười.
+          </p>
+
+          <p class="letter-p" style="transition-delay: 0.22s;">
+            Được quen biết và từng bước tìm hiểu em là một trong những điều tuyệt vời nhất đối với anh trong năm vừa qua. Mỗi khi ở bên cạnh em, anh luôn cảm thấy một niềm vui và sự bình yên thật khó tả.
+          </p>
+
+          <p class="letter-p letter-heartfelt" style="transition-delay: 0.34s;">
+            Một năm vừa qua, anh biết em đã phải đối mặt với không ít áp lực, đôi lúc mệt mỏi đến mức tự hoài nghi bản thân mình. Nhưng trong mắt anh, em luôn là một cô gái có óc quan sát tinh tế, sống tình cảm, dễ thương nhưng cũng đầy cá tính. Vì vậy, dù ngoài kia cuộc đời có đôi lúc nặng lời hay công việc có nhiều thử thách đến đâu, em tuyệt đối đừng bao giờ hạ thấp giá trị của chính mình nhé — bởi em vẫn luôn là một cô gái vô cùng mạnh mẽ và tuyệt vời.
+          </p>
+
+          <p class="letter-p" style="transition-delay: 0.46s;">
+            Anh rất mong chờ những khoảng thời gian vui vẻ hơn nữa bên em, những tràng cười sảng khoái và cả những kỷ niệm thật đẹp trong năm mới. Chào đón những khởi đầu mới, những chuyến phiêu lưu đầy thú vị, và một năm 2027 rực rỡ y như chính con người em vậy!
+          </p>
+        </div>
+
+        <!-- Mục phụ chuẩn thư Hogwarts: Hành trang năm mới 2027 -->
+        <div class="supply-section letter-p" style="transition-delay: 0.56s;">
+          <h2 class="supply-heading">Hành trang năm mới 2027:</h2>
+          <ol class="supply-list">
+            <li>Một trái tim bình an, luôn tự tin vào bản lĩnh và giá trị của chính em.</li>
+            <li>Thật nhiều giấc ngủ sâu để nạp đủ 100% pin sau mỗi ngày làm việc.</li>
+            <li>Những niềm vui nhỏ bé mỗi ngày và thật nhiều khoảnh khắc bình yên.</li>
+            <li>Và chiếc vé cho những buổi hẹn thật vui bên anh trong năm mới.</li>
+          </ol>
+        </div>
+
+        <!-- Ký tên -->
+        <div class="signature-block letter-p" style="transition-delay: 0.68s;">
+          <span class="sig-closing">Thân thương,</span>
+          <div class="sig-name-row">
+            <span class="sig-handwriting">Bảo Za</span>
+            <!-- Dấu chân mèo nhỏ in mực bên cạnh -->
+            <svg viewBox="0 0 28 28" width="20" height="20" fill="#164a37" opacity="0.82" aria-hidden="true">
+              <ellipse cx="14" cy="18" rx="6" ry="4.5" />
+              <circle cx="8" cy="11.5" r="2.2" />
+              <circle cx="12" cy="8.5" r="2.2" />
+              <circle cx="16.5" cy="8.5" r="2.2" />
+              <circle cx="20.5" cy="11.5" r="2.2" />
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== VÉ TÀU HOÀNG KIM SÂN GA 9¾ (DUY NHẤT 1 TẤM) ==================== -->
+      <div class="ticket-wrap">
+        <button
+          id="golden-ticket-btn"
+          class="golden-ticket"
+          type="button"
+          aria-label="Chạm vào Vé Tàu Hoàng Kim Sân Ga 9¾"
+        >
+          <div class="ticket-body">
+            <div class="ticket-shimmer"></div>
+            <div class="ticket-inner-frame">
+              <div class="ticket-top-line">SÂN GA 9¾ • VÉ TÀU HOÀNG KIM</div>
+              <div class="ticket-title">CHUYẾN TÀU 2027 • DÀNH RIÊNG CHO NGỌC ANH</div>
+              <div class="ticket-details">
+                <span>Hành khách: Ms. Lê Ngọc Anh</span>
+                <span>Điểm đến: Một năm bình an &amp; rực rỡ</span>
+              </div>
+            </div>
+          </div>
+        </button>
+        <p id="ticket-hint" class="ticket-hint">Chạm vào tấm vé hoàng kim để nhận phép màu năm mới ✨</p>
+      </div>
+
+      <!-- Nút gấp lại phong bì -->
+      <div class="replay-wrap">
+        <button id="fold-btn" class="fold-btn" type="button">
+          <span>✉️</span>
+          <span>Gấp thư lại</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       CẤU HÌNH NHẠC NỀN CỦA RIÊNG BẠN
+       ===================================================================== */
+    const MUSIC_SRC = "nhac.mp3"; // <-- Đặt file nhạc cùng thư mục và đổi tên tại đây
+
+    const state = {
+      phase: "front", // 'front' | 'flipping' | 'flipped' | 'opening' | 'opened'
+      musicEnabled: true,
+      sfxEnabled: true,
+    };
+
+    /* ==================== PHẦN TỬ DOM ==================== */
+    const bgMusic = document.getElementById("bgMusic");
+    if (MUSIC_SRC) {
+      bgMusic.src = MUSIC_SRC;
+      bgMusic.volume = 0.55;
+    }
+
+    const envelopeStage = document.getElementById("envelope-stage");
+    const envelopeScene = document.getElementById("envelope-scene");
+    const envelopeRotator = document.getElementById("envelope-rotator");
+    const envelopeFront = document.getElementById("envelope-front");
+    const envelopeBack = document.getElementById("envelope-back");
+    const waxSealBtn = document.getElementById("wax-seal-btn");
+    const envHint = document.getElementById("env-hint");
+
+    const letterStage = document.getElementById("letter-stage");
+    const goldenTicketBtn = document.getElementById("golden-ticket-btn");
+    const ticketHint = document.getElementById("ticket-hint");
+    const foldBtn = document.getElementById("fold-btn");
+
+    const btnMusic = document.getElementById("btn-music");
+    const iconMusic = document.getElementById("icon-music");
+    const btnSfx = document.getElementById("btn-sfx");
+    const iconSfx = document.getElementById("icon-sfx");
+
+    /* ==================== ÂM THANH HIỆU ỨNG (WEB AUDIO API) ==================== */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    // Tiếng lật giấy nhẹ khi xoay phong bì 3D
+    function playPaperFlip() {
+      if (!state.sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const dur = 0.28;
+      const len = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI) * 0.45;
+      }
+
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1100, now);
+      filter.frequency.linearRampToValueAtTime(2400, now + dur);
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.11, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      src.start(now);
+    }
+
+    // Tiếng nứt sáp giòn khi chạm dấu sáp
+    function playWaxCrack() {
+      if (!state.sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const len = Math.floor(ctx.sampleRate * 0.14);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.2));
+      }
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(1600, now);
+      bp.Q.setValueAtTime(2.0, now);
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.32, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+
+      noise.connect(bp);
+      bp.connect(g);
+      g.connect(ctx.destination);
+      noise.start(now);
+
+      const pop = ctx.createOscillator();
+      const popG = ctx.createGain();
+      pop.type = "sine";
+      pop.frequency.setValueAtTime(180, now);
+      pop.frequency.exponentialRampToValueAtTime(52, now + 0.11);
+      popG.gain.setValueAtTime(0.22, now);
+      popG.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      pop.connect(popG);
+      popG.connect(ctx.destination);
+      pop.start(now);
+      pop.stop(now + 0.12);
+    }
+
+    // Tiếng mở / trượt tờ giấy
+    function playPaperSlide() {
+      if (!state.sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime + 0.1;
+      const dur = 0.44;
+      const len = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI) * 0.55;
+      }
+
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(800, now);
+      filter.frequency.linearRampToValueAtTime(2000, now + dur);
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.13, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      src.start(now);
+    }
+
+    // Tiếng chuông phép thuật nhẹ khi chạm Vé Tàu Hoàng Kim
+    function playSparkleChime() {
+      if (!state.sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const notes = [659.25, 783.99, 987.77, 1318.51];
+      notes.forEach((freq, idx) => {
+        setTimeout(() => {
+          if (!state.sfxEnabled) return;
+          const now = ctx.currentTime;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.06, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+          gain.connect(ctx.destination);
+
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.connect(gain);
+          osc.start(now);
+          osc.stop(now + 1.0);
+        }, idx * 75);
+      });
+    }
+
+    /* ==================== HIỆU ỨNG HẠT LẤP LÁNH ==================== */
+    function spawnSparkles(x, y, symbols, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "spark-mote";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = 46 + Math.random() * 86;
+        el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--ty", `${Math.sin(angle) * dist - 18}px`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 140}deg`);
+        el.style.fontSize = `${12 + Math.random() * 8}px`;
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1100);
+      }
+    }
+
+    /* ==================== ĐIỀU KHIỂN NHẠC NỀN & HIỆU ỨNG ==================== */
+    function syncAudioButtons() {
+      btnMusic.classList.toggle("is-off", !state.musicEnabled);
+      iconMusic.textContent = state.musicEnabled ? "🎵" : "🔇";
+
+      btnSfx.classList.toggle("is-off", !state.sfxEnabled);
+      iconSfx.textContent = state.sfxEnabled ? "✨" : "🔕";
+    }
+
+    btnMusic.addEventListener("click", () => {
+      state.musicEnabled = !state.musicEnabled;
+      syncAudioButtons();
+      if (state.musicEnabled) {
+        if (bgMusic.src) bgMusic.play().catch(() => {});
+      } else {
+        bgMusic.pause();
+      }
+    });
+
+    btnSfx.addEventListener("click", () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      syncAudioButtons();
+      if (state.sfxEnabled) playSparkleChime();
+    });
+
+    /* ==================== TƯƠNG TÁC PHONG BÌ 2 MẶT & MỞ THƯ ==================== */
+    function flipEnvelopeToBack() {
+      if (state.phase !== "front") return;
+      state.phase = "flipping";
+      playPaperFlip();
+      envelopeRotator.classList.add("is-flipped");
+      envHint.textContent = "Chạm vào dấu sáp để mở thư ✨";
+
+      // Ẩn hẳn mặt trước ở nửa nhịp lật để chống xuyên thấu chữ & chống chặn click trên Safari/Chrome
+      setTimeout(() => {
+        envelopeFront.style.opacity = "0";
+        envelopeFront.style.visibility = "hidden";
+        envelopeFront.style.pointerEvents = "none";
+        envelopeFront.style.zIndex = "0";
+
+        envelopeBack.style.pointerEvents = "auto";
+        envelopeBack.style.zIndex = "10";
+      }, 340);
+
+      setTimeout(() => {
+        if (state.phase === "flipping") {
+          state.phase = "flipped";
+        }
+      }, 720);
+    }
+
+    function openEnvelopeLetter(e) {
+      if (state.phase !== "flipped") return;
+      if (e) e.stopPropagation();
+      state.phase = "opening";
+
+      const rect = waxSealBtn.getBoundingClientRect();
+      playWaxCrack();
+      playPaperSlide();
+      if (state.musicEnabled && bgMusic.src) {
+        bgMusic.play().catch(() => {});
+      }
+
+      spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, ["✨", "⭐", "🐾"], 16);
+      envelopeScene.classList.add("is-opening");
+
+      setTimeout(() => {
+        envelopeStage.style.opacity = "0";
+        envelopeStage.style.transform = "translateY(-16px) scale(0.96)";
+      }, 620);
+
+      setTimeout(() => {
+        envelopeStage.classList.add("is-hidden");
+        letterStage.classList.add("is-visible");
+        state.phase = "opened";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        requestAnimationFrame(() => {
+          letterStage.classList.add("is-revealed");
+        });
+      }, 1020);
+    }
+
+    envelopeFront.addEventListener("click", flipEnvelopeToBack);
+    envelopeFront.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flipEnvelopeToBack();
+      }
+    });
+
+    waxSealBtn.addEventListener("click", openEnvelopeLetter);
+    envelopeBack.addEventListener("click", openEnvelopeLetter);
+
+    /* ==================== VÉ TÀU HOÀNG KIM & GẤP LẠI PHONG BÌ ==================== */
+    const ticketMessages = [
+      "Chuyến tàu năm 2027 đã sẵn sàng — chúc em luôn bình an, được yêu thương và ngập tràn tiếng cười ✨🐾",
+      "🐾 Chuyến tàu Mèo Cú 2027 sẵn sàng khởi hành cùng thật nhiều niềm vui!",
+      "💛 Đừng quên em luôn là một cô gái mạnh mẽ và tuyệt vời nhé!"
+    ];
+    let ticketMsgIdx = 0;
+
+    goldenTicketBtn.addEventListener("click", (e) => {
+      playSparkleChime();
+      goldenTicketBtn.classList.remove("is-shimmering");
+      void goldenTicketBtn.offsetWidth;
+      goldenTicketBtn.classList.add("is-shimmering");
+
+      ticketHint.textContent = ticketMessages[ticketMsgIdx % ticketMessages.length];
+      ticketMsgIdx++;
+
+      const rect = goldenTicketBtn.getBoundingClientRect();
+      const cx = e.clientX || rect.left + rect.width / 2;
+      const cy = e.clientY || rect.top + rect.height / 2;
+      spawnSparkles(cx, cy, ["✨", "⭐", "🐾", "💛"], 14);
+    });
+
+    foldBtn.addEventListener("click", () => {
+      if (state.phase !== "opened") return;
+      playPaperSlide();
+      letterStage.classList.remove("is-revealed");
+
+      setTimeout(() => {
+        letterStage.classList.remove("is-visible");
+        envelopeStage.classList.remove("is-hidden");
+        envelopeScene.classList.remove("is-opening");
+        envelopeRotator.classList.remove("is-flipped");
+
+        // Khôi phục lại mặt trước & mặt sau về trạng thái ban đầu
+        envelopeFront.style.opacity = "1";
+        envelopeFront.style.visibility = "visible";
+        envelopeFront.style.pointerEvents = "auto";
+        envelopeFront.style.zIndex = "2";
+
+        envelopeBack.style.pointerEvents = "none";
+        envelopeBack.style.zIndex = "1";
+
+        envelopeStage.style.opacity = "1";
+        envelopeStage.style.transform = "translateY(0) scale(1)";
+        envHint.textContent = "Chạm vào phong bì để lật thư ✨";
+        state.phase = "front";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 450);
+    });
+
+    /* ==================== CANVAS BỤI PHÉP THUẬT VÀNG ==================== */
+    const canvas = document.getElementById("stardust-canvas");
+    const c2d = canvas.getContext("2d");
+    let motes = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.min(40, Math.max(20, Math.floor(window.innerWidth / 22)));
+      motes = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 0.7 + Math.random() * 1.4,
+        vx: (Math.random() - 0.5) * 0.16,
+        vy: -0.08 - Math.random() * 0.2,
+        a: 0.18 + Math.random() * 0.42,
+        p: Math.random() * Math.PI * 2,
+      }));
+    }
+
+    function drawMotes() {
+      c2d.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const m of motes) {
+        m.x += m.vx;
+        m.y += m.vy;
+        m.p += 0.02;
+
+        if (m.y < -8) {
+          m.y = window.innerHeight + 8;
+          m.x = Math.random() * window.innerWidth;
+        }
+        if (m.x < -8) m.x = window.innerWidth + 8;
+        if (m.x > window.innerWidth + 8) m.x = -8;
+
+        const glow = 0.55 + 0.45 * Math.sin(m.p);
+        c2d.beginPath();
+        c2d.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        c2d.fillStyle = `rgba(248, 232, 181, ${(m.a * glow).toFixed(3)})`;
+        c2d.fill();
+      }
+      requestAnimationFrame(drawMotes);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.onload = function () {
+      syncAudioButtons();
+      resizeCanvas();
+      drawMotes();
+    };
+  </script>
+</body>
+</html>
